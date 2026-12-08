@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0a10" />
+  <title>Shahrizoda — Uch kunlik iliq taassurot</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23f6b93b'/%3E%3Cstop offset='55%25' stop-color='%23fde9a2'/%3E%3Cstop offset='100%25' stop-color='%23fffdf8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(32 32)'%3E%3Cellipse rx='9' ry='22' fill='url(%23g)' transform='rotate(0) translate(0 -11)'/%3E%3Cellipse rx='9' ry='22' fill='url(%23g)' transform='rotate(72) translate(0 -11)'/%3E%3Cellipse rx='9' ry='22' fill='url(%23g)' transform='rotate(144) translate(0 -11)'/%3E%3Cellipse rx='9' ry='22' fill='url(%23g)' transform='rotate(216) translate(0 -11)'/%3E%3Cellipse rx='9' ry='22' fill='url(%23g)' transform='rotate(288) translate(0 -11)'/%3E%3Ccircle r='5' fill='%23f59e0b'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-plum"></div>
+    <div class="orb orb-rose"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Floating Plumeria Petals Container -->
+  <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Asosiy navigatsiya">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <defs>
+              <radialGradient id="plumeria-nav" cx="50%" cy="85%" r="85%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="42%" stop-color="#fde68a" />
+                <stop offset="100%" stop-color="#fffdf8" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(32 32)">
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-nav)" transform="rotate(0)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-nav)" transform="rotate(72)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-nav)" transform="rotate(144)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-nav)" transform="rotate(216)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-nav)" transform="rotate(288)" />
+              <circle r="3.5" fill="#f59e0b" />
+            </g>
+          </svg>
+        </span>
+        <span class="brand-name">Shahrizoda</span>
+      </a>
+
+      <div class="nav-actions">
+        <span class="day-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          3-kun
+        </span>
+        <button type="button" id="music-toggle-btn" class="music-trigger" aria-pressed="false" aria-label="Sokin musiqani yoqish">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="music-label">Musiqa</span>
+        </button>
+        <button type="button" id="nav-flower-btn" class="flower-trigger" aria-label="Oq gul sovg‘a qilish">
+          <span class="flower-trigger-dot" aria-hidden="true">✿</span>
+          <span>Oq gul</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Uch kun · Birinchi taassurot</span>
+        </div>
+
+        <h1 class="hero-title">
+          Atigi uch kun,<br />
+          lekin <span class="accent-italic">o‘zgacha iliqlik.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Shahrizoda, ba’zi insonlar bilan suhbatlashish uchun oylar shart emas ekan.
+          Atigi uch kun ham kayfiyatni yorug‘ qilishga va siz haqingizda juda iliq fikr
+          uyg‘otishga yetarli bo‘ldi.
+        </p>
+
+        <p class="hero-sub">
+          Bu sahifa balandparvoz so‘zlar uchun emas — shunchaki samimiy e’tibor va
+          yuzingizdagi kichik bir tabassum uchun yaratildi.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#taassurotlar" class="btn btn-primary">
+            <span>Davomini o‘qish</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" id="hero-bloom-btn" class="btn btn-glass">
+            <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+              <g transform="translate(32 32)">
+                <path d="M0 0 C-8 -10 -9 -24 0 -27 C9 -24 8 -10 0 0Z" fill="#fffdf8" transform="rotate(0)" />
+                <path d="M0 0 C-8 -10 -9 -24 0 -27 C9 -24 8 -10 0 0Z" fill="#fffdf8" transform="rotate(72)" />
+                <path d="M0 0 C-8 -10 -9 -24 0 -27 C9 -24 8 -10 0 0Z" fill="#fffdf8" transform="rotate(144)" />
+                <path d="M0 0 C-8 -10 -9 -24 0 -27 C9 -24 8 -10 0 0Z" fill="#fffdf8" transform="rotate(216)" />
+                <path d="M0 0 C-8 -10 -9 -24 0 -27 C9 -24 8 -10 0 0Z" fill="#fffdf8" transform="rotate(288)" />
+                <circle r="4.5" fill="#f59e0b" />
+              </g>
+            </svg>
+            <span>Gul yuborish</span>
+          </button>
+        </div>
+
+        <!-- Live Time Together Counter -->
+        <div class="counter-strip glass-card" aria-label="Tanishganimizdan beri o‘tgan vaqt">
+          <div class="counter-heading">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Tanishganimizga bo‘lgan vaqt</span>
+          </div>
+          <div class="counter-grid">
+            <div class="counter-cell">
+              <span id="cnt-days" class="counter-value">03</span>
+              <span class="counter-unit">kun</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cnt-hours" class="counter-value">00</span>
+              <span class="counter-unit">soat</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cnt-mins" class="counter-value">00</span>
+              <span class="counter-unit">daqiqa</span>
+            </div>
+            <div class="counter-cell">
+              <span id="cnt-secs" class="counter-value">00</span>
+              <span class="counter-unit">soniya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="portrait-aura" aria-hidden="true"></div>
+        <div id="portrait-card" class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="photo_2026-12-08_15-41-21.jpg"
+              alt="Shahrizoda — mayin tabassum va oq gul bilan tushgan surati"
+              width="961"
+              height="1280"
+              loading="eager"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+            <div class="portrait-caption">
+              <div class="portrait-meta">
+                <span class="portrait-name">Shahrizoda</span>
+                <span class="portrait-note">Sokin nigoh va mayin tabassum</span>
+              </div>
+              <button type="button" id="like-spark-btn" class="spark-badge" aria-label="Iliq taassurot bildirish">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <span id="spark-label">Iliq his</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 4 Observations -->
+    <section id="taassurotlar" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker">01 / Kichik kuzatuvlar</span>
+        <h2 class="section-title">Uch kun ichida nimani sezdim?</h2>
+        <p class="section-desc">
+          Vaqt qisqa bo‘lsa ham, ayrim yoqimli jihatlar darrov ko‘zga tashlanadi.
+        </p>
+      </div>
+
+      <div class="observations-grid">
+        <article class="glass-card observation-card reveal" style="--delay: 30ms">
+          <div class="card-top">
+            <span class="card-index">01</span>
+            <span class="card-tag">Suhbat</span>
+          </div>
+          <h3>Yengil va tabiiy</h3>
+          <p>
+            Siz bilan gaplashishda hech qanday zo‘riqish yo‘q. Suhbat o‘z-o‘zidan davom
+            etadi va vaqt qanday o‘tgani sezilmaydi.
+          </p>
+        </article>
+
+        <article class="glass-card observation-card reveal" style="--delay: 70ms">
+          <div class="card-top">
+            <span class="card-index">02</span>
+            <span class="card-tag">Kayfiyat</span>
+          </div>
+          <h3>Kunni yoritadigan tuyg‘u</h3>
+          <p>
+            Oddiygina bir xabaringiz ham kun davomida kayfiyatni ko‘tarishga kifoya
+            qilyapti. Bu shunchaki tasodif bo‘lmasa kerak.
+          </p>
+        </article>
+
+        <article class="glass-card observation-card reveal" style="--delay: 110ms">
+          <div class="card-top">
+            <span class="card-index">03</span>
+            <span class="card-tag">Nafislik</span>
+          </div>
+          <h3>Oq gul va mayin tabassum</h3>
+          <p>
+            Suratingizdagi sokin nigoh, samimiy tabassum va sochingizdagi oq gul —
+            barchasi bir-biriga shunchalik chiroyli yarashgan.
+          </p>
+        </article>
+
+        <article class="glass-card observation-card reveal" style="--delay: 150ms">
+          <div class="card-top">
+            <span class="card-index">04</span>
+            <span class="card-tag">Samimiyat</span>
+          </div>
+          <h3>Ortiqcha yasamalik yo‘q</h3>
+          <p>
+            Insonni to‘liq bilish uchun vaqt kerak, albatta. Ammo qalbingiz ochiq va
+            yaxshi inson ekaningiz darrov seziladi.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 Days, Micro Details & Honest Sympathy -->
+    <section id="simpatiya" class="section container">
+      <div class="section-header reveal">
+        <span class="section-kicker">02 / Samimiy e’tirof</span>
+        <h2 class="section-title">Katta gaplarga hali erta, lekin...</h2>
+        <p class="section-desc">
+          Tanishganimizga endigina 3 kun bo‘ldi. Shoshilish niyatim yo‘q, ammo
+          ichimdagi iliq tuyg‘uni yashirmay qo‘ya qoldim.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="timeline-card glass-card reveal" data-day="1" style="--delay: 30ms">
+          <div class="timeline-badge">1-kun</div>
+          <h3>Ilk tanishuv</h3>
+          <p>
+            Shunchaki oddiy suhbatdek boshlangan edi, ammo birinchi daqiqalardanoq
+            zerikarli emas, aksincha juda yoqimli tus oldi.
+          </p>
+        </article>
+
+        <article class="timeline-card glass-card reveal" data-day="2" style="--delay: 70ms">
+          <div class="timeline-badge">2-kun</div>
+          <h3>Ko‘proq bilish istagi</h3>
+          <p>
+            Ikkinchi kuni yozishganimizda kayfiyatim beixtiyor ko‘tarilayotganini
+            sezdim. Fikrlaringiz va dunyoqarashingiz yanada qiziq tuyuldi.
+          </p>
+        </article>
+
+        <article class="timeline-card glass-card timeline-featured reveal" data-day="3" style="--delay: 110ms">
+          <div class="timeline-badge timeline-badge-gold">3-kun · Bugun</div>
+          <h3>Samimiy simpatiya</h3>
+          <p>
+            Sevgi izhori qilishga hali erta, albatta. Lekin rosti: siz menga
+            yoqasiz va sizga nisbatan samimiy simpatiyam bor.
+          </p>
+        </article>
+      </div>
+
+      <!-- Personal 3-day chat details -->
+      <div class="details-grid">
+        <div class="detail-pill glass-card reveal" style="--delay: 40ms">
+          <span class="detail-emoji" aria-hidden="true">🌙</span>
+          <div>
+            <strong>Kechki suhbatlar</strong>
+            <p>Kech tushganda yozishishlarimiz kunning eng sokin va yoqimli qismiga aylanib qoldi.</p>
+          </div>
+        </div>
+
+        <div class="detail-pill glass-card reveal" style="--delay: 80ms">
+          <span class="detail-emoji" aria-hidden="true">✨</span>
+          <div>
+            <strong>Kutilgan xabarlar</strong>
+            <p>Telefonga xabaringiz kelganda beixtiyor tabassum qilish — yaxshi belgi bo‘lsa kerak.</p>
+          </div>
+        </div>
+
+        <div class="detail-pill glass-card reveal" style="--delay: 120ms">
+          <span class="detail-emoji" aria-hidden="true">🤍</span>
+          <div>
+            <strong>Shoshilmasdan</strong>
+            <p>Bir-birimizni asta-sekin, tabiiy ravishda yaxshiroq bilib borishning o‘zi ham juda qiziq.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sympathy-banner glass-card reveal" style="--delay: 140ms">
+        <div class="sympathy-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <defs>
+              <radialGradient id="plumeria-banner" cx="50%" cy="85%" r="85%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="48%" stop-color="#fde68a" />
+                <stop offset="100%" stop-color="#fffdf8" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(32 32)">
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-banner)" transform="rotate(0)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-banner)" transform="rotate(72)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-banner)" transform="rotate(144)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-banner)" transform="rotate(216)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="url(#plumeria-banner)" transform="rotate(288)" />
+              <circle r="4" fill="#f59e0b" />
+            </g>
+          </svg>
+        </div>
+        <div class="sympathy-text">
+          <p class="sympathy-quote">
+            “Shoshilmaymiz — hammasi o‘z vaqtida. Shunchaki hozirning o‘zida ham
+            sizga nisbatan ko‘nglimda chiroyli bir iliqlik borligini bilishingizni xohladim.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Name, Warm Notes & Secret Card -->
+    <section id="ilhom" class="section container">
+      <div class="spotlight-card glass-card reveal">
+        <div class="spotlight-watermark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="220" height="220">
+            <g transform="translate(32 32)">
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="currentColor" transform="rotate(0)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="currentColor" transform="rotate(72)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="currentColor" transform="rotate(144)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="currentColor" transform="rotate(216)" />
+              <path d="M0 0 C-9 -10 -10 -24 0 -28 C10 -24 9 -10 0 0Z" fill="currentColor" transform="rotate(288)" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="spotlight-left">
+          <span class="section-kicker">03 / Ismingiz ma’nosi</span>
+          <h2 class="spotlight-title">Shahrizoda</h2>
+          <p class="spotlight-desc">
+            Eshitilishi bilanoq mayinlik va o‘zgacha jozibani eslatadigan ism.
+            Xuddi “Ming bir kecha”dagi hikoyalar kabi — suhbat tugashini xohlamaysiz,
+            yana davom etishini istaysiz.
+          </p>
+        </div>
+
+        <div class="spotlight-right">
+          <div class="note-box">
+            <div class="note-header">
+              <span class="note-label">Siz haqingizda kichik fikr</span>
+              <span id="note-counter" class="note-counter">1 / 5</span>
+            </div>
+            <p id="note-text" class="note-text">
+              Tabassumingiz bir zumda kunning barcha charchoqlarini unutishga majbur qiladi.
+            </p>
+            <button type="button" id="next-note-btn" class="btn btn-glass btn-small">
+              <span>Yana bir iliq fikr</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round" />
+                <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secret Blurred Card -->
+      <div class="secret-card glass-card reveal" style="--delay: 80ms">
+        <div class="secret-header">
+          <span class="section-kicker">Maxfiy eslatma · Faqat Shahrizoda uchun</span>
+        </div>
+
+        <div id="secret-box" class="secret-box is-locked">
+          <p id="secret-message" class="secret-message">
+            Uyquga ketishdan oldin barcha tashvishlarni bir chetga suring, Shahrizoda.
+            Siz bilan kechgan uch kunlik suhbat kunimni ancha yorug‘ qilyapti — xayrli
+            tun va shirin tushlar, ertaga ham yozishamiz 🤍
+          </p>
+          <div id="secret-overlay" class="secret-overlay">
+            <button type="button" id="reveal-secret-btn" class="btn btn-primary">
+              <span>Ochish uchun bosing ✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: First Meeting Vibe + Closing Reply -->
+    <section id="javob" class="section container closing-section">
+      <div class="closing-card glass-card reveal">
+        <span class="section-kicker">04 / Yakuniy fikr</span>
+        <h2 class="section-title">Keyingi sahifa hali ochiq...</h2>
+        <p class="closing-lead">
+          Bu kichkina sayt sizni noqulay ahvolga solish uchun emas — shunchaki
+          yuzingizga iliq tabassum olib kelish uchun qilindi. Oldinda hali ko‘p
+          kunlar bor; kim bilsin, balki eng chiroyli suhbatlarimiz hali oldindadir.
+        </p>
+
+        <div class="reply-panel">
+          <div class="reply-step">
+            <p class="reply-prompt">1. Kayfiyatingiz qanday? (xohlasangiz tanlang)</p>
+            <div class="reply-options" role="group" aria-label="Kayfiyat variantlari">
+              <button
+                type="button"
+                class="reply-chip mood-chip"
+                data-feedback="Ana shu tabassumning o‘zi menga yetarli! Rahmat, Shahrizoda."
+                data-copy="Sayt juda yoqimli chiqibdi, tabassum qildim 😊"
+              >
+                Tabassum qildim 😊
+              </button>
+              <button
+                type="button"
+                class="reply-chip mood-chip"
+                data-feedback="Kutilmagan bo‘lgan bo‘lsa — demak, ozgina xursand qila olibman!"
+                data-copy="Kutilmagan va juda chiroyli e’tibor bo‘libdi ✨"
+              >
+                Kutilmagan va yoqimli ✨
+              </button>
+              <button
+                type="button"
+                class="reply-chip mood-chip"
+                data-feedback="Bajonidil! Chatda suhbatimizni davom ettiramiz."
+                data-copy="Juda zo‘r chiqibdi, suhbatni davom ettiramiz 🤍"
+              >
+                Suhbatni davom ettiramiz 🤍
+              </button>
+            </div>
+          </div>
+
+          <div class="reply-step">
+            <p class="reply-prompt">2. Keyingi qadam qaysi biri bo‘lgani ma’qul?</p>
+            <div class="reply-options" role="group" aria-label="Uchrashuv varianti">
+              <button
+                type="button"
+                class="reply-chip plan-chip"
+                data-feedback="Ajoyib tanlov! Bir finjon qahva ustida gaplashish juda yoqimli bo‘lardi."
+                data-copy="Balki biror kun birga qahva ichib suhbatlasharmiz ☕"
+              >
+                ☕ Qahva va sokin suhbat
+              </button>
+              <button
+                type="button"
+                class="reply-chip plan-chip"
+                data-feedback="Kechki sayr va yengil suhbat — eng zo‘r g‘oya!"
+                data-copy="Kechki sokin sayr ham yaxshi fikr bo‘lardi 🚶"
+              >
+                🚶 Kechki sayr
+              </button>
+              <button
+                type="button"
+                class="reply-chip plan-chip"
+                data-feedback="Choy va shirinlik — juda samimiy va iliq variant!"
+                data-copy="Choy va shirinlik ustida suhbatga rozi bo‘lardim 🍰"
+              >
+                🍰 Choy va shirinlik
+              </button>
+              <button
+                type="button"
+                class="reply-chip plan-chip"
+                data-feedback="Albatta, shoshilmaymiz — chatdagi suhbatlarimiz ham juda yoqimli."
+                data-copy="Hozircha chatda gaplashib turamiz, hammasi o‘z vaqtida 💬"
+              >
+                💬 Hozircha chatda gaplashamiz
+              </button>
+            </div>
+          </div>
+
+          <div id="reply-result" class="reply-result" hidden>
+            <p id="reply-feedback" class="reply-feedback"></p>
+            <div class="copy-row">
+              <span id="reply-preview" class="reply-preview"></span>
+              <div class="copy-actions">
+                <button type="button" id="send-telegram-btn" class="btn btn-primary btn-small">
+                  Telegramda yuborish
+                </button>
+                <button type="button" id="copy-reply-btn" class="btn btn-glass btn-small">
+                  Nusxalash
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Uch kunlik samimiy tanishingizdan · Shahrizoda uchun 🤍</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
