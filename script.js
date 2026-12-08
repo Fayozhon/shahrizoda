@@ -1,7 +1,7 @@
 (() => {
   // Optional customization:
   // Agar Telegram username qo‘ymoqchi bo‘lsangiz, masalan: "shahzod_dev" (belgisiz '@')
-  const TELEGRAM_USERNAME = "";
+  const TELEGRAM_USERNAME = "Fayyozxon07";
   // Tanishuv boshlangan taxminiy vaqt (3 kun oldin)
   const CHAT_START_ISO = "2026-12-05T20:50:00Z";
 
@@ -459,21 +459,22 @@
   }
 
   if (sendTelegramBtn) {
-    sendTelegramBtn.addEventListener("click", async () => {
+    sendTelegramBtn.addEventListener("click", () => {
       if (!finalReplyText) return;
-      try {
-        await copyText(finalReplyText);
-      } catch {
-        // Clipboard fallback ignored if blocked; Telegram still opens cleanly
+      copyText(finalReplyText).catch(() => {});
+
+      const cleanUser = TELEGRAM_USERNAME.replace(/^@/, "");
+      const url = cleanUser
+        ? `https://t.me/${encodeURIComponent(cleanUser)}?text=${encodeURIComponent(finalReplyText)}`
+        : "https://t.me/";
+
+      if (!cleanUser) {
+        showToast("Matn nusxalandi! Endi Telegram chatda “Paste” qiling 🤍");
       }
 
-      if (TELEGRAM_USERNAME) {
-        const cleanUser = TELEGRAM_USERNAME.replace(/^@/, "");
-        const url = `https://t.me/${encodeURIComponent(cleanUser)}?text=${encodeURIComponent(finalReplyText)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-      } else {
-        showToast("Matn nusxalandi! Endi Telegram chatda “Paste” qiling 🤍");
-        window.open("https://t.me/", "_blank", "noopener,noreferrer");
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = url;
       }
     });
   }
